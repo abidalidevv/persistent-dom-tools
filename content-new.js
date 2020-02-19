@@ -709,3 +709,6 @@ const sleep = ms => new Promise(res => setTimeout(res, ms));
 const groupBy = (arr, key) => arr.reduce((acc,i) => { (acc[i[key]]=acc[i[key]]||[]).push(i); return acc; }, {});
 
 const deepClone = obj => JSON.parse(JSON.stringify(obj));
+
+
+const flatten = (arr, depth = 1) => arr.flat(depth);
