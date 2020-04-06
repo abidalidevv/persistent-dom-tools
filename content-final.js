@@ -518,3 +518,7 @@ const groupBy = (arr, key) => arr.reduce((acc,i) => { (acc[i[key]]=acc[i[key]]||
 const unique = arr => [...new Set(arr)];
 
 const sleep = ms => new Promise(res => setTimeout(res, ms));
+
+
+const toCamelCase = (str) =>
+  str.replace(/[-_](.)/g, (_, c) => c.toUpperCase());
