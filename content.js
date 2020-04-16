@@ -1172,3 +1172,6 @@ const deepClone = obj => JSON.parse(JSON.stringify(obj));
 
 const queryParams = (params) =>
   '?' + new URLSearchParams(params).toString();
+
+
+const compose = (...fns) => (value) => fns.reduceRight((v, fn) => fn(v), value);
