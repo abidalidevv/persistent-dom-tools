@@ -352,3 +352,17 @@ const debounce = (fn, delay) => { let t; return (...a) => { clearTimeout(t); t =
 const clamp = (v, min, max) => Math.min(Math.max(v, min), max);
 
 const sleep = ms => new Promise(res => setTimeout(res, ms));
+
+
+const copyToClipboard = async (text) => {
+  if (navigator.clipboard) {
+    await navigator.clipboard.writeText(text);
+  } else {
+    const el = document.createElement('textarea');
+    el.value = text;
+    document.body.appendChild(el);
+    el.select();
+    document.execCommand('copy');
+    document.body.removeChild(el);
+  }
+};
