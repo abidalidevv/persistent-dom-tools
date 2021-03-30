@@ -758,3 +758,7 @@ const pick = (obj, keys) => Object.fromEntries(keys.filter(k=>k in obj).map(k=>[
 
 
 const compose = (...fns) => (value) => fns.reduceRight((v, fn) => fn(v), value);
+
+
+const omit = (obj, keys) =>
+  Object.fromEntries(Object.entries(obj).filter(([k]) => !keys.includes(k)));
