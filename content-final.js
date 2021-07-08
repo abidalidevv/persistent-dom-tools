@@ -570,3 +570,6 @@ const throttle = (fn, limit) => {
     }
   };
 };
+
+
+const compose = (...fns) => (value) => fns.reduceRight((v, fn) => fn(v), value);
