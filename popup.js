@@ -383,3 +383,6 @@ const chunk = (arr, size) =>
 
 const parseQueryString = (search = window.location.search) =>
   Object.fromEntries(new URLSearchParams(search));
+
+
+const sleep = (ms) => new Promise((res) => setTimeout(res, ms));
