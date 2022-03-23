@@ -576,3 +576,13 @@ const compose = (...fns) => (value) => fns.reduceRight((v, fn) => fn(v), value);
 
 
 const unique = (arr) => [...new Set(arr)];
+
+
+async function fetchJSON(url, options = {}) {
+  const res = await fetch(url, {
+    headers: { 'Content-Type': 'application/json' },
+    ...options,
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}: ${res.statusText}`);
+  return res.json();
+}
