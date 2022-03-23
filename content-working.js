@@ -651,3 +651,6 @@ class EventEmitter {
     return this;
   }
 }
+
+
+const unique = (arr) => [...new Set(arr)];
