@@ -786,3 +786,7 @@ class EventEmitter {
     return this;
   }
 }
+
+
+const isValidEmail = (email) =>
+  /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
