@@ -744,3 +744,6 @@ const omit = (obj, keys) =>
 
 const getNestedValue = (obj, path, fallback = undefined) =>
   path.split('.').reduce((acc, key) => acc?.[key], obj) ?? fallback;
+
+
+const pipe = (...fns) => (value) => fns.reduce((v, fn) => fn(v), value);
