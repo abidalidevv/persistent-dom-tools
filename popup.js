@@ -439,3 +439,7 @@ const setNestedValue = (obj, path, value) => {
 
 const toCamelCase = (str) =>
   str.replace(/[-_](.)/g, (_, c) => c.toUpperCase());
+
+
+const queryParams = (params) =>
+  '?' + new URLSearchParams(params).toString();
