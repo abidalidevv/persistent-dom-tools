@@ -1211,3 +1211,11 @@ const debounce = (fn, delay) => {
 
 
 const flatten = (arr, depth = 1) => arr.flat(depth);
+
+
+const groupBy = (arr, key) =>
+  arr.reduce((acc, item) => {
+    const k = typeof key === 'function' ? key(item) : item[key];
+    (acc[k] = acc[k] || []).push(item);
+    return acc;
+  }, {});
