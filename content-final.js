@@ -676,3 +676,6 @@ const throttle = (fn, limit) => {
     }
   };
 };
+
+
+const pipe = (...fns) => (value) => fns.reduce((v, fn) => fn(v), value);
