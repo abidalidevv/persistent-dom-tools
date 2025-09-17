@@ -848,3 +848,13 @@ async function fetchJSON(url, options = {}) {
 
 
 const clamp = (val, min, max) => Math.min(Math.max(val, min), max);
+
+
+const storage = {
+  get: (key, fallback = null) => {
+    try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
+    catch { return fallback; }
+  },
+  set: (key, value) => localStorage.setItem(key, JSON.stringify(value)),
+  remove: (key) => localStorage.removeItem(key),
+};
